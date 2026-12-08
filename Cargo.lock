@@ -169,9 +169,9 @@ dependencies = [
 
 [[package]]
 name = "certval"
-version = "0.2.0-rc.4"
+version = "0.2.0-rc.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bec397c6deb5ebc13d05b628e1690ccd01b90ee480bae4630dc73600f0865c8"
+checksum = "3811edc20a6ef9fada8b7d1de66a7852237bce6e94228a281d4f9e0361061c53"
 dependencies = [
  "base64ct",
  "cfg-if",
@@ -207,9 +207,9 @@ dependencies = [
 
 [[package]]
 name = "certval-cms"
-version = "0.1.0-rc.2"
+version = "0.1.0-rc.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62288a2ed332626656688e02490022c99dd393fc7f9062fd78f550567b86546d"
+checksum = "2d5a22f8c430024e7021b59831f74db2c0723c8e6d51d6c948427714a3e05d8e"
 dependencies = [
  "aes",
  "aes-gcm",

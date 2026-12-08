@@ -489,7 +489,7 @@ fn kem_with_each_parameter_set() {
 
 fn assert_verifies(env: &CmsEnvironment, ci: &ContentInfo, name: &str) {
     let verified = env
-        .verify_signed_data(ci, None, None, SignerPolicy::All)
+        .verify_signed_data(ci, None, None, SignerPolicy::AllMustVerify)
         .unwrap_or_else(|e| panic!("{name}: verifying: {e}"));
     assert_eq!(verified.content, MESSAGE, "{name}");
 }
@@ -625,9 +625,9 @@ fn token_identities_find_the_recipient_and_the_signer() {
             .build(&env)
             .unwrap_or_else(|e| panic!("a signer found by email address: {e}"));
         let verified = env
-            .verify_signed_data(&built.content_info, None, None, SignerPolicy::All)
+            .verify_signed_data(&built.content_info, None, None, SignerPolicy::AllMustVerify)
             .unwrap();
-        assert_eq!(verified.signers[0].certificate, signer.certificate);
+        assert_eq!(verified.verified_signers[0].certificate, signer.certificate);
 
         let listed = TokenIdentities::new(token).certificates().unwrap();
         assert!(
